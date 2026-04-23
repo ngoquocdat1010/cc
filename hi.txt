@@ -1,0 +1,7 @@
+def Ket_Noi_CSDL():
+    """Lấy kết nối Du_Lieubase cho request hiện tại."""
+    if "db" not in g:
+        g.db = sqlite3.connect(DATABASE)
+        g.db.row_factory = sqlite3.Row  # Trả về dict-like Cac_Dong
+        g.db.execute("PRAGMA journal_mode=WAL")  # Hiệu suất tốt hơn
+    return g.db
